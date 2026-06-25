@@ -1,0 +1,26 @@
+{
+  "grafo": [
+    { "id": "n1", "family": "source", "type": "source:despachos", "module": "despachos", "label": "Entregas", "config": { "estado": "ENTREGADA" } },
+    { "id": "n2", "family": "metric", "type": "metric:count", "label": "# entregas" },
+    { "id": "n3", "family": "source", "type": "source:finanzas", "module": "finanzas", "label": "Gasto", "config": { "pago_confirmado": true } },
+    { "id": "n4", "family": "metric", "type": "metric:sum", "label": "Σ gasto", "config": { "field": "ofe_precio" } },
+    { "id": "n5", "family": "transform", "type": "formula", "label": "Fórmula", "config": { "expression": "input2 / input1" } },
+    { "id": "n6", "family": "output", "type": "kpi", "label": "Costo por entrega", "config": { "viz": "metric", "format": { "kind": "currency", "currency": "COP" }, "trend": { "direction": "down_good" } } }
+  ],
+  "aristas": [
+    { "id": "e1", "source": "n1", "target": "n2" },
+    { "id": "e2", "source": "n2", "target": "n5" },
+    { "id": "e3", "source": "n3", "target": "n4" },
+    { "id": "e4", "source": "n4", "target": "n5" },
+    { "id": "e5", "source": "n5", "target": "n6" }
+  ],
+  "valores": [
+    { "node_id": "n2", "kind": "scalar", "value": 47, "previous": 42 },
+    { "node_id": "n4", "kind": "scalar", "value": 4815400, "previous": 3830000, "format": { "kind": "currency", "currency": "COP" } },
+    { "node_id": "n6", "kind": "scalar", "value": 102455, "previous": 91190, "format": { "kind": "currency", "currency": "COP" } }
+  ],
+  "periodo": { "tipo": "mes", "desde": "2026-06-01", "hasta": "2026-06-30", "anterior_desde": "2026-05-01", "anterior_hasta": "2026-05-31" },
+  "contexto": { "empresa_id": "demo-empresa", "sector": "construccion", "ciudad": "Bogotá" },
+  "max_insights": 6,
+  "incluir_conexiones_sugeridas": true
+}
